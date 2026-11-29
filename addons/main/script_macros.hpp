@@ -19,6 +19,8 @@
 // Public map of the jammers, net ID -> [vehicle, falloff, full radius, enabled, capabilities]. The falloff is the width of
 // the band beyond the full radius, the jamming ends at full radius + falloff
 #define CROWS_VAR_JAM_MAP "crowsEW_main_jamMap"
+// Set on a jammer, Crows hides its own (de)activate actions of that jammer
+#define CROWS_VAR_HIDE_ACTIONS "crowsEW_main_hideActions"
 // Spectrum beacons: the event that adds one, its type for a jammable drone and the variables that hold the list and the bands
 #define CROWS_EVENT_ADD_BEACON "crowsEW_spectrum_addBeacon"
 #define CROWS_BEACON_DRONE "drone"
@@ -27,6 +29,9 @@
 #define CROWS_CAPABILITY_RADIO "VoiceCommsJammer"
 #define CROWS_CAPABILITY_DRONE "DroneJammer"
 #define CROWS_ACTION_MARKER "#FFFF00"
+// Satcom: server events that add an object with a radius in m ([object, radius]) and remove objects ([[net ID, ...]])
+#define CROWS_EVENT_ADD_SATCOM "crowsEW_main_addSatcom"
+#define CROWS_EVENT_REMOVE_SATCOM "crowsEW_main_removeSatcom"
 
 // Radius where a jammer has faded out, as factor of its full radius, when an entry of CfgEWC has none
 #define DEFAULT_FALLOFF_FACTOR 1.5

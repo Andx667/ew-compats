@@ -1,25 +1,25 @@
 # EW Compats
 
 <p align="center">
-    <img src="https://github.com/Andx667/EW-Compats/blob/main/img/logo.png" alt="EW Compats Logo">
+    <img src="https://github.com/Andx667/ew-compats/blob/main/img/logo.png" alt="EW Compats Logo">
 </p>
 
 <p align="center">
     <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3828821912">
         <img src="https://img.shields.io/badge/Steam-Workshop-171a21?style=flat-square&logo=steam" alt="EW Compats on Steam Workshop">
     </a>
-    <a href="https://andx667.github.io/EW-Compats/">
+    <a href="https://andx667.github.io/ew-compats/">
         <img src="https://img.shields.io/badge/Docs-MkDocs-526cfe?style=flat-square&logo=materialformkdocs&logoColor=white" alt="EW Compats Documentation">
     </a>
-    <a href="https://github.com/Andx667/EW-Compats/issues">
-        <img src="https://img.shields.io/github/issues-raw/Andx667/EW-Compats.svg?style=flat-square&label=Issues" alt="EW Compats Issues">
+    <a href="https://github.com/Andx667/ew-compats/issues">
+        <img src="https://img.shields.io/github/issues-raw/Andx667/ew-compats.svg?style=flat-square&label=Issues" alt="EW Compats Issues">
     </a>
-    <a href="https://github.com/Andx667/EW-Compats/blob/main/LICENSE">
+    <a href="https://github.com/Andx667/ew-compats/blob/main/LICENSE">
         <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="EW Compats License">
     </a>
     <br>
-    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/EW-Compats/check.yml?style=flat-square&label=Check" alt="Check">
-    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/EW-Compats/validate.yml?style=flat-square&label=Validate" alt="Validate">
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/ew-compats/check.yml?style=flat-square&label=Check" alt="Check">
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/ew-compats/validate.yml?style=flat-square&label=Validate" alt="Validate">
 </p>
 
 __Requires__ [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997) ([GitHub](https://github.com/CBATeam/CBA_A3)) and [Crow's Electronic Warfare](https://steamcommunity.com/sharedfiles/filedetails/?id=2515887728) (not needed for the Boomerang of CUP and RHS USAF).
@@ -30,7 +30,7 @@ The project is entirely __open-source__ and any contributions are welcome.
 
 Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3828821912>
 
-Documentation: <https://andx667.github.io/EW-Compats/>
+Documentation: <https://andx667.github.io/ew-compats/>
 
 Discord: <https://discord.gg/ag4v6kxYAa>
 
@@ -42,8 +42,10 @@ Every feature is its own addon and is skipped when the mod it extends is not loa
 |---|---|---|
 | [`bft_jamming`](./addons/bft_jamming/README.md) | [cTab](https://steamcommunity.com/sharedfiles/filedetails/?id=3438246217) | Editor module that turns an object into a jammer for cTab's Blue Force Tracker (blackout, position drift or both) |
 | [`rf_exposure`](./addons/rf_exposure/README.md) | [ACE3](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057) | Optional, off by default: staying near an active jammer on foot gives a mild headache (ACE pain) and then fatigue. Somebody in a vehicle is safe |
+| [`satcom`](./addons/satcom/README.md) | [ACE3](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057) | Portable satcom dishes: an item that deploys as a small vanilla satellite dish. Players near a deployed dish have a boosted radio signal and cannot be jammed (Crow's SATCOM). Picking it up gives the item back |
 | [`wifi_jamming`](./addons/wifi_jamming/README.md) | [Advanced Equipment](https://steamcommunity.com/workshop/filedetails/?id=2888888564) | Editor module that turns an object into a jammer that cuts the wireless connections of AE3 laptops to AE3 routers, with an effective and a falloff radius |
-| [`compat_bwa3`](./addons/compat_bwa3/README.md) | [BWmod](https://steamcommunity.com/sharedfiles/filedetails/?id=1200127537) | The Dingo 2 CG13 also jams radios while its IED jammer is switched on |
+| [`jammer_control`](./addons/jammer_control/README.md) | [Advanced Equipment](https://steamcommunity.com/workshop/filedetails/?id=2888888564) | Terminal command `jammer` on AE3 laptops: list and switch the Crow's Electronic Warfare jammers linked to the laptop's network, also over SSH. An editor and a Zeus module link a jammer to a router |
+| [`compat_bwa3`](./addons/compat_bwa3/README.md) | [BWmod](https://steamcommunity.com/sharedfiles/filedetails/?id=1200127537) | The Dingo 2 CG13 also jams radios while its IED jammer is switched on, every Dingo 2 gets a SATCOM that keeps radios near it from being jammed |
 | [`compat_cup`](./addons/compat_cup/README.md) | [CUP Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=541888371) | Shared base of the CUP sub-addons `compat_cup_duke` and `compat_cup_boomerang` below: finds the vehicles with a DUKE or Boomerang antenna and provides the switch (scroll wheel or ACE) and its settings |
 | [`compat_cup_duke`](./addons/compat_cup/compat_cup_duke/README.md) | [CUP Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=541888371) | Vehicles with a shown DUKE antenna get a DUKE switch that jams radios and IEDs |
 | [`compat_cup_drones`](./addons/compat_cup/compat_cup_drones/README.md) | [CUP Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=541888371) | The MQ-9 and Pchela-1T get the spectrum signal of Crow's Electronic Warfare, so drone jammers can jam them |

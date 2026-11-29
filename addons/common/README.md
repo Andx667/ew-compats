@@ -1,6 +1,6 @@
 # Common
 
-Shared code of the compat addons: a registry of jammer vehicles for Crow's Electronic Warfare, and the hint that tells a crew about the state of a system. The structure (mod entry, macros, version) is in `ewc_main`.
+Shared code of the compat addons: a registry of jammer vehicles for Crow's Electronic Warfare, and the notification that tells a crew about the state of a system. The structure (mod entry, macros, version) is in `ewc_main`.
 
 ## Registry
 
@@ -25,7 +25,7 @@ class CfgEWC {
 - `fnc_initVehicle` is a class event handler on `LandVehicle`. `fnc_getJammerConfig` finds the entry of a vehicle (cached per vehicle class). Vehicles without one are ignored.
 - On every machine it raises the local CBA event `ewc_common_vehicleInit` with `[vehicle, class name of the entry]`, for parts that have to exist everywhere (event handlers of the vehicle). An addon has to listen in `preInit`, so editor-placed vehicles are not missed.
 - The Crow's Electronic Warfare jammer is registered when it is first switched on, not when the vehicle is created: every registration makes Crow's send its whole jammer list to every machine, so registering all vehicles of a mission with many of them at the start would cost a list of growing size each. `fnc_setJammer` calls `fnc_addJammer` for a vehicle that is not registered yet. It waits for `CBA_missionTime > 0` first, because editor-placed vehicles initialise before Crow's Electronic Warfare has registered its handlers. `fnc_addJammer` registers the vehicle through `crowsEW_main_addJammer` and stores `[enabled, radius]` in the variable `ewc_common_jammerState` (it is only there once the vehicle was registered). Addons that follow a vehicle (RHS USAF, RHS AFRF) replace the jammer with `fnc_setJammer` and another radius. The R-142N of RHS AFRF also passes other capabilities (fifth argument), which replace those of the entry.
-- Crow's Electronic Warfare adds its own (de)activate actions to every jammer. They would change its state without the compat addon. `fnc_removeCrowsActions` removes them from every jammer registered by `fnc_addJammer` (marked with the public variable `ewc_common_isJammer`) on `crowsEW_main_updateJammers`, one frame later, and only from jammers it has not cleaned yet, so a switch does not walk the actions of all jammers: Crow's adds the actions of a new jammer in its own handler of the same event, which runs after ours (ours is registered in `preInit`, Crow's in `postInit`), so they would stay until the next update. `fnc_clearCrowsActions` removes only those, recognised by their coloured title, so the switch of an addon stays. On a machine that is server and client at once, Crow's adds the actions *after* it broadcasts that update, so `fnc_addJammer` clears them directly as well.
+- Crow's Electronic Warfare adds its own (de)activate actions to every jammer. They would change its state without the compat addon. `fnc_addJammer` sets the public variable `crowsEW_main_hideActions` on the vehicle before it registers the jammer, and Crow's checks it in the condition of its actions, so they never show. This needs a Crow's Electronic Warfare newer than 2.7.1. The vehicle also carries the public variable `ewc_common_isJammer`. `fnc_clearCrowsActions`, which removed the actions by their coloured title, is deprecated and only kept for other mods that call it.
 - `ewc_compat_cup_duke` does not use the entries, its radius depends on the settings and the shown antennas. It only calls `fnc_addJammer`.
 
 ## Switch actions
@@ -40,9 +40,13 @@ A system that the crew switches on and off (the CUP DUKE, the Boomerang, the Hum
 
 `fnc_setJammer` brings the jammer of a vehicle in line with a wanted state on the server: it registers the vehicle when it is switched on for the first time (switching an unregistered vehicle off does nothing), switches it on or off, and when the radius or the capabilities differ from what is registered it removes the jammer (`crowsEW_main_removeJammer`) and registers it again with `fnc_addJammer`, because Crow's Electronic Warfare cannot change them. A negative radius or empty capabilities keep what is registered. The DUKEs, the R-142N and the Hummel use it. `fnc_addJammer` stores what it registered in the variables `ewc_common_jammerState` (`[enabled, radius]`) and `ewc_common_jammerCapabilities`.
 
-## State hint
+## Satcom
 
-`fnc_notifyState` tells the people in a vehicle that one of its systems was switched on or off. A compat addon calls it on the server where the state changes, with the name of the system and, for a system that switched itself off, a reason. It raises the CBA event `ewc_common_stateChanged`, and `fnc_onStateChanged` shows a `hintSilent` on the machines of the vehicle's occupants, for example `DUKE off: engine stopped`. The reasons are the strings `ewc_common_reason_<reason>`, a reason without one is left out.
+`fnc_setSatcom` makes an object a satcom of Crow's Electronic Warfare on the server or stops it, through `crowsEW_main_addSatcom` and `crowsEW_main_removeSatcom`. Crow's keeps one entry per object, so enabling again only changes the radius, and there is no on/off: stopping removes the entry. The radius is kept in the public variable `ewc_common_satcomRadius`. It is in common so the satcom dishes (`ewc_satcom`) and satcom vehicles of the compat addons can share it.
+
+## State notification
+
+`fnc_notifyState` tells the people in a vehicle that one of its systems was switched on or off. A compat addon calls it on the server where the state changes, with the name of the system and, for a system that switched itself off, a reason. It raises the CBA event `ewc_common_stateChanged`, and `fnc_onStateChanged` shows a `CBA_fnc_notify` on the machines of the vehicle's occupants (not a hint, so players can place it apart from the hints in the layout editor), for example `DUKE off: engine stopped`. The reasons are the strings `ewc_common_reason_<reason>`, a reason without one is left out.
 
 ## cTab encryption key
 

@@ -10,6 +10,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - BFT Jamming, Wi-Fi Jamming - The Spectrum signal of a BFT or Wi-Fi jammer is kept in line with its on/off state on the new events `crowsEW_main_jammerAdded` and `crowsEW_main_jammerToggled` of Crow's Electronic Warfare, for that one jammer, instead of walking all jammers on every update of the jammer list. Needs a Crow's Electronic Warfare newer than 2.7.1 (#89) by Andx
+- Common, Compat CUP, Compat BWA3, Compat RHS AFRF, Compat RHS USAF, Compat RnT - The (de)activate actions of Crow's Electronic Warfare on the vehicle jammers are hidden with its variable `crowsEW_main_hideActions` instead of being removed after Crow's has added them, so no client walks the actions of new jammers on an update of the jammer list any more. Needs a Crow's Electronic Warfare newer than 2.7.1 (#88) by Andx
+
+### Deprecated
+
+- Common - `ewc_common_fnc_clearCrowsActions`. Set `crowsEW_main_hideActions` on the jammer instead. The function still works, logs a warning and will be removed in 2.0.0 (#88) by Andx
+
+### Added
+
+- Compat RnT - The Fuchs 1A4 Hummel has 12 whip antennas along its roof edges like the real Störpanzer Hummel, so it no longer looks like a Jäger. Its two rear roof hatches stay closed, the passengers there can no longer turn out. The antennas are based on *Military Landvehicle Kit 1.2* by britdawgmasterfunk (#106) by Andx
+
+## [1.7.0] - 2026-11-26
+
+### Added
+
+- Jammer Control - New addon `jammer_control` for Advanced Equipment (AE3): the terminal command `jammer` on AE3 laptops lists (`jammer list`) and switches (`jammer on ID`, `jammer off ID`) the Crow's Electronic Warfare jammers linked to the laptop's network, also over SSH. The editor module and the Zeus module **Link Jammer to Router** and the public function `ewc_jammer_control_fnc_linkJammer` link a jammer to an AE3 router. The server checks that the laptop is on and in the network before it switches. Vehicle jammers of the compat addons are not included (#96) by Andx
+- Satcom - New addon `satcom`: three Satcom Dish items (black, olive, sand) that a player deploys with ACE self-interaction (*Equipment > Deploy satcom dish*) as the small satellite dishes of the base game, with a preview that turns with the mouse wheel and a progress bar. A deployed dish is a SATCOM of Crow's Electronic Warfare: players within its radius have a boosted radio signal and cannot be jammed. Anybody can pick it up again (*Pick up satcom dish*), which stops the satcom and gives the item back. Deploying takes 6 s, picking up 9 s. Setting `ewc_satcom_radius` (20 m) (#94) by Andx
+- Satcom - Satcom Dish (Starlink): deploys as a Starlink terminal, a new model based on *Starlink Satellite Dish* by Malacodart (CC BY 4.0). The object `ewc_satcom_starlink` can also be placed in the editor and by Zeus as a prop (#101) by Andx
+- Compat BWA3 - Every Dingo 2, with or without a CG13, gets a SATCOM switch (*Turn on SATCOM*, scroll wheel or ACE). While it is on, the engine runs and the vehicle stands still, the crew and anybody within 5 m have a boosted radio signal and cannot be jammed (SATCOM of Crow's Electronic Warfare). It goes off by itself when the engine stops or the Dingo moves. Settings `ewc_compat_bwa3_enableSatcom` and `satcomRadius` (#95) by Andx
+- Common - Public function `ewc_common_fnc_setSatcom` to make an object a SATCOM of Crow's Electronic Warfare or stop it from a script (#94) by Andx
+
+### Changed
+
+- Common - Show the on/off message of the jammers, the Boomerang and the SATCOM as a CBA notification instead of a hint, so it no longer covers the weapon info of the vehicle and can be moved on its own in *Options > Game > Layout* (#95) by Andx
 
 ## [1.6.0] - 2026-11-14
 
