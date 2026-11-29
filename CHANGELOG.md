@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- BFT Jamming, Wi-Fi Jamming - The Spectrum signal of a BFT or Wi-Fi jammer is kept in line with its on/off state on the new events `crowsEW_main_jammerAdded` and `crowsEW_main_jammerToggled` of Crow's Electronic Warfare, for that one jammer, instead of walking all jammers on every update of the jammer list. Needs a Crow's Electronic Warfare newer than 2.7.1 (#89) by Andx
 - Common, Compat CUP, Compat BWA3, Compat RHS AFRF, Compat RHS USAF, Compat RnT - The (de)activate actions of Crow's Electronic Warfare on the vehicle jammers are hidden with its variable `crowsEW_main_hideActions` instead of being removed after Crow's has added them, so no client walks the actions of new jammers on an update of the jammer list any more. Needs a Crow's Electronic Warfare newer than 2.7.1 (#88) by Andx
 
 ### Deprecated
