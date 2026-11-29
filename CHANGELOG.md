@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-11-29
+
+### Added
+
+- Compat RnT - The Fuchs 1A4 Hummel has 12 whip antennas along its roof edges like the real Störpanzer Hummel, so it no longer looks like a Jäger. Its two rear roof hatches stay closed, the passengers there can no longer turn out. The antennas are based on *Military Landvehicle Kit 1.2* by britdawgmasterfunk (#106) by Andx
+
 ### Changed
 
 - BFT Jamming, Wi-Fi Jamming - The Spectrum signal of a BFT or Wi-Fi jammer is kept in line with its on/off state on the new events `crowsEW_main_jammerAdded` and `crowsEW_main_jammerToggled` of Crow's Electronic Warfare, for that one jammer, instead of walking all jammers on every update of the jammer list. Needs a Crow's Electronic Warfare newer than 2.7.1 (#89) by Andx
@@ -15,10 +21,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Deprecated
 
 - Common - `ewc_common_fnc_clearCrowsActions`. Set `crowsEW_main_hideActions` on the jammer instead. The function still works, logs a warning and will be removed in 2.0.0 (#88) by Andx
-
-### Added
-
-- Compat RnT - The Fuchs 1A4 Hummel has 12 whip antennas along its roof edges like the real Störpanzer Hummel, so it no longer looks like a Jäger. Its two rear roof hatches stay closed, the passengers there can no longer turn out. The antennas are based on *Military Landvehicle Kit 1.2* by britdawgmasterfunk (#106) by Andx
 
 ## [1.7.0] - 2026-11-26
 

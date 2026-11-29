@@ -24,7 +24,7 @@ Every feature below is skipped when the mod it extends is not loaded.
 - **RHS USAF DUKE** (needs [RHS USAF](https://steamcommunity.com/sharedfiles/filedetails/?id=843577117)) — vehicles with a DUKE also jam radios while it is online, including reduced range with damaged antennas. The Stryker family gets the DUKE that RHS shows but does not implement
 - **RHS USAF Boomerang** (needs [RHS USAF](https://steamcommunity.com/sharedfiles/filedetails/?id=843577117), not Crow's Electronic Warfare) — the M1245 SOCOM vehicles get shot detection with a hint and map markers
 - **RHS AFRF R-142N** (needs [RHS AFRF](https://steamcommunity.com/sharedfiles/filedetails/?id=843425103)) — the GAZ-66 (R-142N) jams radios and drones while its mast is deployed
-- **RnT Fuchs Hummel** (needs [Redd'n'Tank Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=1128145626)) — the Fuchs 1A4 Hummel, a jammer vehicle based on the Jäger that jams radios while it is switched on
+- **RnT Fuchs Hummel** (needs [Redd'n'Tank Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=1128145626)) — the Fuchs 1A4 Hummel, a jammer vehicle based on the Jäger with the 12 whip antennas of the real Störpanzer Hummel, jams radios while it is switched on
 
 Radio jamming needs [ACRE](https://steamcommunity.com/sharedfiles/filedetails/?id=751965892). Crow's Electronic Warfare only works in multiplayer.
 
@@ -39,7 +39,7 @@ Fully open-source. Bug reports, feature requests, and contributions are all welc
 
 Licensed under [MIT](https://github.com/Andx667/ew-compats/blob/main/LICENSE).
 
-Credits: the Starlink terminal is based on [Starlink Satellite Dish](https://sketchfab.com/3d-models/starlink-satellite-dish-84476761b87546d2b23fecfaaf849326) by Malacodart, and the deploy icon is the satellite-dish icon of [Font Awesome Free](https://fontawesome.com), both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credits: the Starlink terminal is based on [Starlink Satellite Dish](https://sketchfab.com/3d-models/starlink-satellite-dish-84476761b87546d2b23fecfaaf849326) by Malacodart, the Hummel antennas on [Military Landvehicle Kit 1.2](https://sketchfab.com/3d-models/military-landvehicle-kit-12-cc0-91f495435f624d8b97a768f692aa6ce9) by britdawgmasterfunk, and the deploy icon is the satellite-dish icon of [Font Awesome Free](https://fontawesome.com), all under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ---
 
