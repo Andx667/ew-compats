@@ -14,3 +14,4 @@ PREP(onStateChanged);
 PREP(registerDebug);
 PREP(registerSwitch);
 PREP(setJammer);
+PREP(setSatcom);
