@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ewc">
+    <Package name="explosives">
+        <Key ID="STR_ewc_explosives_category">
+            <English>Explosives</English>
+            <French>Explosifs</French>
+            <Spanish>Explosivos</Spanish>
+            <Polish>Materiały wybuchowe</Polish>
+            <Russian>Взрывчатка</Russian>
+            <German>Sprengladungen</German>
+        </Key>
+        <Key ID="STR_ewc_explosives_setting_detonatorDuration">
+            <English>Detonator signal duration (s)</English>
+            <French>Durée du signal du détonateur (s)</French>
+            <Spanish>Duración de la señal del detonador (s)</Spanish>
+            <Polish>Czas trwania sygnału detonatora (s)</Polish>
+            <Russian>Длительность сигнала детонатора (с)</Russian>
+            <German>Signaldauer des Zünders (s)</German>
+        </Key>
+        <Key ID="STR_ewc_explosives_setting_detonatorDuration_tooltip">
+            <English>How long the signal stays on a unit that has used a detonator.</English>
+            <French>Durée pendant laquelle le signal reste sur une unité qui a utilisé un détonateur.</French>
+            <Spanish>Tiempo que la señal permanece en una unidad que ha usado un detonador.</Spanish>
+            <Polish>Jak długo sygnał pozostaje na jednostce, która użyła detonatora.</Polish>
+            <Russian>Как долго сигнал остаётся на бойце, который использовал детонатор.</Russian>
+            <German>Wie lange das Signal auf einer Einheit bleibt, die einen Zünder benutzt hat.</German>
+        </Key>
+        <Key ID="STR_ewc_explosives_setting_detonatorRange">
+            <English>Detonator signal range (m)</English>
+            <French>Portée du signal du détonateur (m)</French>
+            <Spanish>Alcance de la señal del detonador (m)</Spanish>
+            <Polish>Zasięg sygnału detonatora (m)</Polish>
+            <Russian>Дальность сигнала детонатора (м)</Russian>
+            <German>Signalreichweite des Zünders (m)</German>
+        </Key>
+        <Key ID="STR_ewc_explosives_setting_detonatorRange_tooltip">
+            <English>Distance from which the Spectrum Device shows the signal of a unit that uses a detonator. Applied the next time a detonator is used.</English>
+            <French>Distance à partir de laquelle le Spectrum Device affiche le signal d'une unité qui utilise un détonateur. Appliqué à la prochaine utilisation d'un détonateur.</French>
+            <Spanish>Distancia desde la que el Spectrum Device muestra la señal de una unidad que usa un detonador. Se aplica la próxima vez que se use un detonador.</Spanish>
+            <Polish>Odległość, z której Spectrum Device pokazuje sygnał jednostki używającej detonatora. Stosowane przy następnym użyciu detonatora.</Polish>
+            <Russian>Расстояние, на котором Spectrum Device показывает сигнал бойца, использующего детонатор. Применяется при следующем использовании детонатора.</Russian>
+            <German>Entfernung, aus der das Spectrum Device das Signal einer Einheit zeigt, die einen Zünder benutzt. Gilt ab der nächsten Benutzung eines Zünders.</German>
+        </Key>
+        <Key ID="STR_ewc_explosives_setting_enable">
+            <English>Enable explosive signals</English>
+            <French>Activer les signaux des explosifs</French>
+            <Spanish>Activar señales de explosivos</Spanish>
+            <Polish>Włącz sygnały materiałów wybuchowych</Polish>
+            <Russian>Включить сигналы взрывчатки</Russian>
+            <German>Signale von Sprengladungen aktivieren</German>
+        </Key>
+        <Key ID="STR_ewc_explosives_setting_enable_tooltip">
+            <English>ACE explosives connected to a detonator (M57, M152, cellphone, dead man's switch) have a signal in the Spectrum Device, and so does a unit for a short time when it uses the detonator. Turning it off does not remove the signals that are already there.</English>
+            <French>Les explosifs ACE reliés à un détonateur (M57, M152, téléphone portable, dispositif de l'homme mort) émettent un signal visible sur le Spectrum Device, tout comme, brièvement, une unité qui utilise un tel détonateur. La désactivation ne supprime pas les signaux déjà présents.</French>
+            <Spanish>Los explosivos de ACE conectados a un detonador (M57, M152, teléfono móvil, interruptor de hombre muerto) emiten una señal visible en el Spectrum Device, y también, durante un breve tiempo, la unidad que usa uno de esos detonadores. Desactivarlo no elimina las señales ya existentes.</Spanish>
+            <Polish>Ładunki ACE połączone z detonatorem (M57, M152, telefon komórkowy, czuwak) mają sygnał widoczny w Spectrum Device, podobnie jak przez krótki czas jednostka, która używa takiego detonatora. Wyłączenie nie usuwa już istniejących sygnałów.</Polish>
+            <Russian>Взрывчатка ACE, подключённая к детонатору (M57, M152, мобильный телефон, «мёртвая рука»), даёт сигнал на Spectrum Device, а боец, использующий такой детонатор, — кратковременный сигнал. Отключение не убирает уже существующие сигналы.</Russian>
+            <German>Mit einem Zünder verbundene ACE-Sprengladungen (M57, M152, Mobiltelefon, Totmannschalter) haben ein Signal im Spectrum Device, ebenso für kurze Zeit eine Einheit, die einen solchen Zünder benutzt. Das Abschalten entfernt vorhandene Signale nicht.</German>
+        </Key>
+        <Key ID="STR_ewc_explosives_setting_explosiveRange">
+            <English>Explosive signal range (m)</English>
+            <French>Portée du signal de l'explosif (m)</French>
+            <Spanish>Alcance de la señal del explosivo (m)</Spanish>
+            <Polish>Zasięg sygnału ładunku (m)</Polish>
+            <Russian>Дальность сигнала взрывчатки (м)</Russian>
+            <German>Signalreichweite der Sprengladung (m)</German>
+        </Key>
+        <Key ID="STR_ewc_explosives_setting_explosiveRange_tooltip">
+            <English>Distance from which the Spectrum Device shows the signal of an explosive that is connected to a detonator. Applied to explosives that are armed afterwards.</English>
+            <French>Distance à partir de laquelle le Spectrum Device affiche le signal d'un explosif relié à un détonateur. Appliqué aux explosifs armés ensuite.</French>
+            <Spanish>Distancia desde la que el Spectrum Device muestra la señal de un explosivo conectado a un detonador. Se aplica a los explosivos armados después.</Spanish>
+            <Polish>Odległość, z której Spectrum Device pokazuje sygnał ładunku połączonego z detonatorem. Stosowane do ładunków uzbrojonych później.</Polish>
+            <Russian>Расстояние, на котором Spectrum Device показывает сигнал взрывчатки, подключённой к детонатору. Применяется к взрывчатке, установленной после изменения.</Russian>
+            <German>Entfernung, aus der das Spectrum Device das Signal einer mit einem Zünder verbundenen Sprengladung zeigt. Gilt für danach scharf gemachte Sprengladungen.</German>
+        </Key>
+    </Package>
+</Project>

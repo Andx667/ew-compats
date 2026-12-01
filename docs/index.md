@@ -13,6 +13,7 @@ The project is entirely open-source and any contributions are welcome.
 |---|---|---|
 | [BFT Jamming](bft-jamming.md) | [cTab](https://steamcommunity.com/sharedfiles/filedetails/?id=3438246217) | Editor module that turns an object into a jammer for cTab's Blue Force Tracker |
 | [RF Exposure](rf-exposure.md) | [ACE3](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057) | Optional, off by default: staying near an active jammer on foot gives a mild headache and then fatigue. Somebody in a vehicle is safe |
+| [Explosives](explosives.md) | [ACE3](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057) | Explosives connected to a detonator (M57, M152, cellphone, dead man's switch) are signal sources in the Spectrum Device, and so is whoever uses the detonator, for a few seconds |
 | [Satcom](satcom.md) | [ACE3](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057) | Portable satcom dishes that players deploy and pick up. Players near a deployed dish have a boosted radio signal and cannot be jammed |
 | [Wi-Fi Jamming](wifi-jamming.md) | [Advanced Equipment](https://steamcommunity.com/workshop/filedetails/?id=2888888564) | Editor module that turns an object into a jammer that cuts the wireless connections of AE3 laptops to AE3 routers |
 | [Jammer Control](jammer-control.md) | [Advanced Equipment](https://steamcommunity.com/workshop/filedetails/?id=2888888564) | Terminal command on AE3 laptops that lists and switches the jammers linked to the laptop's network |

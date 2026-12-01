@@ -78,6 +78,9 @@ File these after the first batch has had a reaction: if the maintainers answer a
 2. **A public pain getter.**
     - Today: `rf_exposure` reads the variable `ace_medical_pain`, because only `adjustPainLevel` is public.
     - Request: `ace_medical_fnc_getPain`.
+3. **A documented event for a placed cellphone explosive.**
+    - Today: `ace_explosives_clackerAdded` is not raised for the cellphone trigger, so `explosives` listens to the internal `ace_explosives_broadcastCellphoneInfo`.
+    - Request: a documented event with `[unit, explosive]` when an explosive gets a cellphone trigger.
 
 ## How we file
 

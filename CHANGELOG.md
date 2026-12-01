@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Explosives - New addon `explosives`: ACE explosives connected to a detonator (M57, M152, cellphone, dead man's switch) are signal sources in the Spectrum Device, for the experimental antenna. Whoever uses a detonator also is one for a few seconds, 0.5 MHz above the frequency of the explosive, so an IED can be matched to its triggerman. Settings `ewc_explosives_enable` (on), `explosiveRange` (75 m), `detonatorRange` (1000 m) and `detonatorDuration` (8 s) (#PR) by Andx
+
 ## [1.8.0] - 2026-11-29
 
 ### Added
