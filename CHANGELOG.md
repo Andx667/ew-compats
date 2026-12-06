@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Compat AZM SatCom, Compat CTB SATCOM - New addons `compat_azm_satcom` and `compat_ctb_satcom`: the deployed antennas of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna are SATCOMs of Crow's Electronic Warfare, with the radius of the setting `ewc_satcom_radius` (#PR) by Andx
+- Compat AZM SatCom, Compat CTB SATCOM - New addons `compat_azm_satcom` and `compat_ctb_satcom`: the deployed antennas of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna are SATCOMs of Crow's Electronic Warfare, with the radius of the setting `ewc_satcom_radius` (#111) by Andx
 
 ## [1.8.0] - 2026-11-29
 
