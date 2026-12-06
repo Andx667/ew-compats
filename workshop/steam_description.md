@@ -25,6 +25,7 @@ Every feature below is skipped when the mod it extends is not loaded.
 - **RHS USAF Boomerang** (needs [RHS USAF](https://steamcommunity.com/sharedfiles/filedetails/?id=843577117), not Crow's Electronic Warfare) — the M1245 SOCOM vehicles get shot detection with a hint and map markers
 - **RHS AFRF R-142N** (needs [RHS AFRF](https://steamcommunity.com/sharedfiles/filedetails/?id=843425103)) — the GAZ-66 (R-142N) jams radios and drones while its mast is deployed
 - **RnT Fuchs Hummel** (needs [Redd'n'Tank Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=1128145626)) — the Fuchs 1A4 Hummel, a jammer vehicle based on the Jäger with the 12 whip antennas of the real Störpanzer Hummel, jams radios while it is switched on
+- **SATCOM antennas** (needs [[AZM-9GU] Satcom for ACRE2](https://steamcommunity.com/sharedfiles/filedetails/?id=3670774478) or [CTB ACRE UHF SATCOM Antenna](https://steamcommunity.com/sharedfiles/filedetails/?id=3733192126)) — their deployed antennas are SATCOMs: players near one have a boosted radio signal and cannot be jammed
 
 Radio jamming needs [ACRE](https://steamcommunity.com/sharedfiles/filedetails/?id=751965892). Crow's Electronic Warfare only works in multiplayer.
 
