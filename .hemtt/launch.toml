@@ -1,4 +1,4 @@
-# Launched with `hemtt launch`, or `hemtt launch ae3/bft/bwa3/cup/rnt/rhs_usaf/rhs_afrf/satcom` to also load the mod a feature extends
+# Launched with `hemtt launch`, or `hemtt launch ae3/bft/bwa3/cup/rnt/rhs_usaf/rhs_afrf/satcom/satcom_mods` to also load the mod a feature extends
 # (ae3/bft/bwa3/cup/rhs_usaf/rhs_afrf/satcom start in their test mission from .hemtt/missions)
 [default]
 workshop = [
@@ -68,4 +68,12 @@ extends = "default"
 mission = "EWC_Test_Satcom.VR"
 workshop = [
     "751965892",  # ACRE
+]
+
+# The satcom test with the SATCOM antenna mods (compat_azm_satcom, compat_ctb_satcom)
+[satcom_mods]
+extends = "satcom"
+workshop = [
+    "3670774478", # [AZM-9GU] Satcom for ACRE2
+    "3733192126", # CTB ACRE UHF SATCOM Antenna
 ]
