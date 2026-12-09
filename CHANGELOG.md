@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Jammer Backpack - New addon `jammerpack`: a Jammer Backpack that the wearer switches on and off with ACE self-interaction (*Equipment > Switch jammer on/off*). While it is on, explosives within 10 m cannot be set off with a detonator (clacker, transmitter, dead man's switch, cellphone), and the wearer is a Crow's Electronic Warfare radio jammer with a 10 m radius. Timers, pressure plates and tripwires are not stopped. It needs no batteries and stops when the backpack is taken off. Model based on *PUBG style jammerpack* by Dooms5555 by Andx
+
 ## [1.8.0] - 2026-11-29
 
 ### Added
