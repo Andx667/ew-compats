@@ -49,4 +49,4 @@ if (_on) then {
     };
 };
 
-[_unit, getText (configFile >> "CfgVehicles" >> QGVAR(backpack) >> "displayName"), _on] call EFUNC(common,notifyState);
+[_unit, getText (configOf _backpack >> "displayName"), _on] call EFUNC(common,notifyState);
