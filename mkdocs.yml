@@ -94,6 +94,7 @@ nav:
           - USAF DUKE: compat-rhs-usaf.md
           - AFRF: compat-rhs-afrf.md
       - Redd'n'Tank: compat-rnt.md
+      - SATCOM Antennas: compat-satcom-antennas.md
   - Mission Makers:
       - Common Functions: common.md
       - Events: events.md

@@ -58,6 +58,8 @@ Every feature is its own addon and is skipped when the mod it extends is not loa
 | [`compat_rhs_usaf_duke`](./addons/compat_rhs_usaf/compat_rhs_usaf_duke/README.md) | [RHS USAF](https://steamcommunity.com/sharedfiles/filedetails/?id=843577117) | Vehicles with a DUKE also jam radios while the DUKE is online. Gives the Stryker family the DUKE that RHS leaves out |
 | [`compat_rhs_usaf_boomerang`](./addons/compat_rhs_usaf/compat_rhs_usaf_boomerang/README.md) | [RHS USAF](https://steamcommunity.com/sharedfiles/filedetails/?id=843577117) | Gives the Boomerang to the M1245 SOCOM vehicles |
 | [`compat_rhs_afrf`](./addons/compat_rhs_afrf/README.md) | [RHS AFRF](https://steamcommunity.com/sharedfiles/filedetails/?id=843425103) | The GAZ-66 (R-142N) jams radios and drones while its mast is deployed |
+| [`compat_azm_satcom`](./addons/compat_azm_satcom/README.md) | [[AZM-9GU] Satcom for ACRE2](https://steamcommunity.com/sharedfiles/filedetails/?id=3670774478) | The deployed SatCom antenna is a SATCOM of Crow's: players near it have a boosted radio signal and cannot be jammed |
+| [`compat_ctb_satcom`](./addons/compat_ctb_satcom/README.md) | [CTB ACRE UHF SATCOM Antenna](https://steamcommunity.com/sharedfiles/filedetails/?id=3733192126) | The deployed SATCOM antenna is a SATCOM of Crow's: players near it have a boosted radio signal and cannot be jammed |
 
 Radio jamming needs [ACRE](https://steamcommunity.com/sharedfiles/filedetails/?id=751965892) (the radio effect of Crow's Electronic Warfare is applied to the receiving side). Crow's Electronic Warfare only works in multiplayer.
 
