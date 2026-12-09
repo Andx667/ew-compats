@@ -1,18 +1,19 @@
 # Jammer Backpack
 
-A backpack, `ewc_jammerpack_backpack`, that is a jammer while its wearer has switched it on with ACE self-interaction. Explosives within 10 m of the wearer cannot be set off with a detonator, and the wearer is a radio jammer of Crow's Electronic Warfare with a full radius of 10 m. It needs no batteries and runs until it is switched off, the backpack is taken off or the wearer dies.
+A backpack, `ewc_jammerpack_backpack`, that is a jammer while it is switched on with ACE self-interaction. Explosives within 10 m of the backpack cannot be set off with a detonator, and it is a radio jammer of Crow's Electronic Warfare with a full radius of 10 m. The state belongs to the backpack: it keeps jamming when it is dropped, stored in a vehicle or left on a corpse, and whoever wears it next can switch it off. It needs no batteries.
 
 ## How it works
 
-- **State**: the public variable `ewc_jammerpack_on` on the unit, not on the backpack, so a dropped backpack is always off and the next wearer starts with it off. Only the server sets it (`fnc_handleToggle`, on the server event `ewc_jammerpack_toggle`). Switching on needs a living unit that wears the backpack (`fnc_hasJammer`: `ewc_jammerpack_backpack` or a class that inherits from it).
-- **Switch**: `fnc_addActions` adds *Equipment > Switch jammer on* and *Switch jammer off* to the ACE self-actions of `CAManBase`. They only show while the player wears the backpack, one at a time.
-- **Explosives**: `fnc_handleDetonation` is a detonation handler of ACE Explosives (`ace_explosives_fnc_addDetonateHandler`), added on every machine because ACE asks the handlers on the machine of the unit that triggers. It blocks the detonation when the trigger item is a detonator (`ace_explosives_detonator = 1` in its config, cached per class) and a unit within `JAMMER_RADIUS` of the explosive has the jammer on and wears the backpack. The explosive stays where it is and armed: it can be set off as soon as the jammer is gone, and it can be defused.
+- **State**: the public variable `ewc_jammerpack_on` on the backpack (`backpackContainer`), which stays with it when it is dropped, stored or picked up by someone else. Only the server sets it (`fnc_handleToggle`, on the server event `ewc_jammerpack_toggle`). Switching needs a living unit that wears the backpack (`fnc_hasJammer`: `ewc_jammerpack_backpack` or a class that inherits from it).
+- **Emitter**: the backpack is a proxy, not an object in the world, so it can't be the jammer of Crow's (Crow's measures the distance to the jammer and drops jammers that are not alive). Switching on creates an emitter, `ewc_jammerpack_emitter`: an invisible `Helper_Base_F` like ACE's dummies (a helipad would draw AI helicopters), never destroyed. It is registered once as the radio jammer and attached to whatever holds the backpack. Switching off, or the backpack being deleted, removes it (`fnc_removeEmitter`).
+- **Following the backpack**: `fnc_updateEmitters`, a per-frame handler on the server every `EMITTER_INTERVAL` (1 s), runs only while a backpack is on and removes itself after. It attaches each emitter to `objectParent` of its backpack: the weapon holder of a dropped backpack, the vehicle it is stored in, the dead unit that wears it. The wiki does not say what that is for a living wearer, so when it is null the wearer is searched in `allUnits`. Re-attaching does not touch Crow's, the jammer stays registered.
+- **Switch**: `fnc_addActions` adds *Equipment > Switch jammer on* and *Switch jammer off* to the ACE self-actions of `CAManBase`. They only show while the player wears the backpack, one at a time, by the state of the backpack.
+- **Explosives**: `fnc_handleDetonation` is a detonation handler of ACE Explosives (`ace_explosives_fnc_addDetonateHandler`), added on every machine because ACE asks the handlers on the machine of the unit that triggers. It blocks the detonation when the trigger item is a detonator (`ace_explosives_detonator = 1` in its config, cached per class) and an emitter is within `JAMMER_RADIUS` of the explosive. Every machine keeps its own list of the emitters (`ewc_jammerpack_emitters`, filled by the XEH init of the class, which also runs for joining players), so the check needs no network traffic. The explosive stays where it is and armed: it can be set off as soon as the jammer is gone, and it can be defused.
     - Blocked: `ACE_Clacker`, `ACE_M26_Clacker`, `ACE_DeadManSwitch`, `ACE_Cellphone` and detonators of other mods.
     - Not blocked: timers (`#timer`), `ace_explosives_fnc_scriptedExplosive` (`#scripted`), the explosion on a failed defuse (`#ExplodeOnDefuse`). Pressure plates, tripwires and other engine-triggered mines never reach the handlers.
     - Explosives are not frozen like the DUKE does (`enableSimulationGlobal false`), and no `ewc_common_iedJammed` is raised.
-- **Radios**: `ewc_common_fnc_setJammer` with the unit as the jammer object and `JAMMER_RADIUS` as the full radius, so the falloff is the default 1.5 radii (out to 25 m). The first switch on registers it with Crow's. Crow's measures from where the unit is, so the jammer moves with it, and drops it when the unit dies. Crow's jams everyone in range, the wearer too.
-- **Taking the backpack off**: the radio jammer sits on the unit, so it would go on without the backpack. Clients watch their own loadout (CBA player event `loadout`) and send the switch off when the backpack is gone. The detonation check looks at the backpack itself, so it is right even before that arrives.
-- **Notification**: `ewc_common_fnc_notifyState` with the unit, so the wearer gets the same CBA notification as the crew of a jammer vehicle. A wearer inside a vehicle gets none, `fnc_onStateChanged` only tells the occupants of the object.
+- **Radios**: `ewc_common_fnc_setJammer` with the emitter and `JAMMER_RADIUS` as the full radius, so the falloff is the default 1.5 radii (out to 25 m). Crow's jams everyone in range, the wearer too.
+- **Notification**: `ewc_common_fnc_notifyState` with the unit that switched, so it gets the same CBA notification as the crew of a jammer vehicle. A unit inside a vehicle gets none, `fnc_onStateChanged` only tells the occupants of the object.
 
 ## Functions
 
@@ -20,12 +21,15 @@ A backpack, `ewc_jammerpack_backpack`, that is a jammer while its wearer has swi
 |---|---|---|
 | `fnc_addActions` | clients | The switch on and off actions |
 | `fnc_hasJammer` | all | Does the unit wear a jammer backpack |
-| `fnc_handleToggle` | server | Switches the jammer of a unit, sets the variable and the Crow's jammer |
+| `fnc_handleToggle` | server | Switches the backpack a unit wears, creates or removes its emitter |
+| `fnc_updateEmitters` | server | Per-frame handler that keeps the emitters on whatever holds their backpack |
+| `fnc_removeEmitter` | server | Stops the radio jammer of an emitter and deletes it |
 | `fnc_handleDetonation` | all | Detonation handler of ACE Explosives |
 
 ## Known limits
 
-- A unit that switched the jammer on and then becomes AI (the player disconnects and the unit stays) keeps jamming radios: only player clients watch their loadout. The explosives check is not affected.
+- An emitter follows its backpack up to `EMITTER_INTERVAL` (1 s) late when the backpack changes hands.
+- A backpack that is stored inside another container (a crate) jams from that container, like one in a vehicle.
 - The radius is fixed (`JAMMER_RADIUS` in `script_component.hpp`), there is no setting.
 
 ## Model

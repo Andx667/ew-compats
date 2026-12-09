@@ -25,7 +25,7 @@
         "\a3\ui_f\data\IGUI\Cfg\simpleTasks\types\radio_ca.paa",
         {[QGVAR(toggle), [_player, _this select 2]] call CBA_fnc_serverEvent},
         {
-            [_player] call FUNC(hasJammer) && {(_player getVariable [QGVAR(on), false]) isNotEqualTo (_this select 2)}
+            [_player] call FUNC(hasJammer) && {((backpackContainer _player) getVariable [QGVAR(on), false]) isNotEqualTo (_this select 2)}
         },
         {},
         _turnOn
