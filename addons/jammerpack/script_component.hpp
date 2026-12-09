@@ -10,6 +10,3 @@
 
 // Seconds between the checks of fnc_updateEmitters, how long an emitter can stay behind when its backpack changes hands
 #define EMITTER_INTERVAL 1
-
-// Where the emitter sits on whatever holds the backpack, about chest height on a soldier
-#define EMITTER_OFFSET [0, 0, 1]

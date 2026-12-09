@@ -7,7 +7,7 @@ It is licensed under the Creative Commons Attribution 4.0 International License
 
 Changes: turned and placed on the back of an Arma 3 character,
 reduced from 318k to 8k triangles with three lower LODs, converted to P3D with
-geometry and shadow LODs, normal map baked from the original mesh (green channel
+geometry, shadow and land contact LODs and weighted to the character skeleton, normal map baked from the original mesh (green channel
 inverted), specular/gloss map derived from the base colour, textures converted
 to PAA, material for the Super shader.
 

@@ -32,7 +32,7 @@ _backpack setVariable [QGVAR(on), _on, true];
 
 if (_on) then {
     private _emitter = createVehicle [QGVAR(emitter), [0, 0, 0], [], 0, "CAN_COLLIDE"];
-    _emitter attachTo [_unit, EMITTER_OFFSET];
+    _emitter attachTo [_unit, [0, 0, 0]];
 
     [_emitter, true, JAMMER_RADIUS] call EFUNC(common,setJammer);
 

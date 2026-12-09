@@ -36,8 +36,10 @@ GVAR(active) = GVAR(active) select {
             };
         };
 
+        // At the origin of the holder: an offset is in its model space, and the weapon holder of a dropped backpack
+        // lies tipped over, so "up" would put the emitter a metre beside the backpack
         if (!isNull _holder && {attachedTo _emitter isNotEqualTo _holder}) then {
-            _emitter attachTo [_holder, EMITTER_OFFSET];
+            _emitter attachTo [_holder, [0, 0, 0]];
         };
     } else {
         // The backpack was deleted, or Zeus deleted the emitter: the backpack is off
