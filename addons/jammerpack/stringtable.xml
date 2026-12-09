@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ewc">
+    <Package name="jammerpack">
+        <Key ID="STR_ewc_jammerpack_action_activate">
+            <English>Switch jammer on</English>
+            <French>Allumer le brouilleur</French>
+            <Spanish>Encender inhibidor</Spanish>
+            <Polish>Włącz zagłuszarkę</Polish>
+            <Russian>Включить глушилку</Russian>
+            <German>Störsender einschalten</German>
+        </Key>
+        <Key ID="STR_ewc_jammerpack_action_deactivate">
+            <English>Switch jammer off</English>
+            <French>Éteindre le brouilleur</French>
+            <Spanish>Apagar inhibidor</Spanish>
+            <Polish>Wyłącz zagłuszarkę</Polish>
+            <Russian>Выключить глушилку</Russian>
+            <German>Störsender ausschalten</German>
+        </Key>
+        <Key ID="STR_ewc_jammerpack_backpack">
+            <English>Jammer Backpack</English>
+            <French>Sac à dos brouilleur</French>
+            <Spanish>Mochila inhibidora</Spanish>
+            <Polish>Plecak z zagłuszarką</Polish>
+            <Russian>Ранец с глушилкой</Russian>
+            <German>Störsender-Rucksack</German>
+        </Key>
+        <Key ID="STR_ewc_jammerpack_backpack_description">
+            <English>Portable jammer. Switch it on with ACE self-interaction, Equipment. Explosives within 10 m cannot be set off with a detonator, and radios nearby are jammed, your own too.</English>
+            <French>Brouilleur portable. Allumez-le avec l'auto-interaction ACE, Équipement. Les explosifs à moins de 10 m ne peuvent pas être déclenchés avec un détonateur, et les radios proches sont brouillées, la vôtre aussi.</French>
+            <Spanish>Inhibidor portátil. Enciéndelo con la autointeracción de ACE, Equipo. Los explosivos a menos de 10 m no se pueden detonar con un detonador, y las radios cercanas quedan inhibidas, la tuya también.</Spanish>
+            <Polish>Przenośna zagłuszarka. Włącz ją przez interakcję własną ACE, Wyposażenie. Ładunków w promieniu 10 m nie da się odpalić zapalnikiem, a pobliskie radia są zagłuszane, twoje też.</Polish>
+            <Russian>Переносная глушилка. Включается через самодействие ACE, Снаряжение. Взрывчатку в радиусе 10 м нельзя подорвать детонатором, а рации рядом глушатся, ваша тоже.</Russian>
+            <German>Tragbarer Störsender. Einschalten über die ACE-Eigeninteraktion, Ausrüstung. Sprengladungen im Umkreis von 10 m lassen sich nicht per Zünder auslösen, und Funkgeräte in der Nähe werden gestört, auch das eigene.</German>
+        </Key>
+    </Package>
+</Project>

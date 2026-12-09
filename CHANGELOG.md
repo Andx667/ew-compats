@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Compat AZM SatCom, Compat CTB SATCOM - New addons `compat_azm_satcom` and `compat_ctb_satcom`: the deployed antennas of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna are SATCOMs of Crow's Electronic Warfare, with the radius of the setting `ewc_satcom_radius` (#111) by Andx
+- Jammer Backpack - New addon `jammerpack`: a Jammer Backpack that the wearer switches on and off with ACE self-interaction (*Equipment > Switch jammer on/off*). While it is on, explosives within 10 m cannot be set off with a detonator (clacker, transmitter, dead man's switch, cellphone), and it is a Crow's Electronic Warfare radio jammer with a 10 m radius. Timers, pressure plates and tripwires are not stopped. It needs no batteries. The jammer belongs to the backpack: it keeps working when dropped, stored in a vehicle or left on a corpse, and whoever picks it up can switch it off. Model based on *PUBG style jammerpack* by Dooms5555 (#112) by Andx
 
 ## [1.8.0] - 2026-11-29
 

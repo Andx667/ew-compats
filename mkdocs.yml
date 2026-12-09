@@ -81,6 +81,7 @@ nav:
       - RF Exposure: rf-exposure.md
       - Jammer Control: jammer-control.md
       - Satcom: satcom.md
+      - Jammer Backpack: jammerpack.md
       - Boomerang: boomerang.md
       - Acoustic Drone Detection: acoustic.md
   - Compats:

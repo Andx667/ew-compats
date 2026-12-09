@@ -1,0 +1,6 @@
+Files in this folder and where they come from:
+
+jammerpack_ca.paa
+    Render of the jammer backpack model in ../ (based on "PUBG style jammerpack" by Dooms5555), CC BY 4.0
+    like the model, see ../LICENSE. Rendered in Blender at 512x512 on a transparent background, scaled to
+    256x256 and converted to PAA.

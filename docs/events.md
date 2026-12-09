@@ -18,7 +18,8 @@ Names follow `ewc_<component>_<what happened>`. Every event says where it is rai
 
 - Raised on: every machine (global)
 - Payload: `[vehicle, name, on, reason]`
-    - `name`: the system, `"DUKE"` (CUP and RHS USAF), `"CG13"`, `"R-142N"`, `"Hummel"`, `"Boomerang"` or `"SATCOM"` (BWA3 Dingo)
+    - `vehicle`: the vehicle, or the soldier who switched a Jammer Backpack
+    - `name`: the system, `"DUKE"` (CUP and RHS USAF), `"CG13"`, `"R-142N"`, `"Hummel"`, `"Boomerang"`, `"SATCOM"` (BWA3 Dingo) or the name of the Jammer Backpack in the server's language
     - `on`: the system is on now
     - `reason`: why a system switched itself off, `"engine"`, `"antenna"`, `"damage"`, `"moving"` or `"disabled"` (turned off in the settings). `""` when the crew switched it or nobody has to be told why
 - When: a system was really switched on or off. It is not raised again for a state that did not change.
@@ -27,7 +28,7 @@ Names follow `ewc_<component>_<what happened>`. Every event says where it is rai
 
 - Raised on: the server (local event)
 - Payload: `[vehicle, enabled, radius]`, the radius is the full jamming radius in m
-- When: the radio jammer of a vehicle of the compat addons was registered in Crow's Electronic Warfare, replaced for another radius, or switched on or off. The jammers of the BFT Jamming addon and the jammers of Crow's itself do not raise it, use the local events `crowsEW_main_jammerAdded`, `crowsEW_main_jammerToggled` and `crowsEW_main_jammerRemoved` of Crow's for those (Crow's Electronic Warfare 2.8.0 or later).
+- When: the radio jammer of a vehicle of the compat addons, or of a Jammer Backpack (the `vehicle` is its emitter `ewc_jammerpack_emitter`, an invisible object attached to whatever holds the backpack), was registered in Crow's Electronic Warfare, replaced for another radius, or switched on or off. The jammers of the BFT Jamming addon and the jammers of Crow's itself do not raise it, use the local events `crowsEW_main_jammerAdded`, `crowsEW_main_jammerToggled` and `crowsEW_main_jammerRemoved` of Crow's for those (Crow's Electronic Warfare 2.8.0 or later).
 
 ## IEDs
 
