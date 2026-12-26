@@ -97,7 +97,7 @@ private _k = 20 / ln 10;
 private _loss = _level - _measured;
 private _s = _loss / _k;
 
-if (_absorption > 0 && {_loss > 0}) then {
+if (_absorption > 0 && _loss > 0) then {
     _s = (_s min ln (_loss / _absorption)) max 0;
 };
 

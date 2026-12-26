@@ -40,7 +40,7 @@ if (hasInterface) then {
     _vehicle addEventHandler ["Deleted", {
         params ["_vehicle"];
 
-        {deleteVehicle _x} forEach (_vehicle getVariable [QGVAR(antennas), []]);
+        deleteVehicle (_vehicle getVariable [QGVAR(antennas), []]);
     }];
 };
 

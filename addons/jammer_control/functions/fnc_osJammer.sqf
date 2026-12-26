@@ -71,7 +71,7 @@ if (_action == "list") exitWith {
     [_laptop, _lines] call AE3_armaos_fnc_shell_stdout;
 };
 
-if (!(_action in ["on", "off"]) || {_id isEqualTo ""}) exitWith {
+if (!(_action in ["on", "off"]) || _id isEqualTo "") exitWith {
     [_laptop, format [LLSTRING(os_usage), _commandName]] call AE3_armaos_fnc_shell_stdout;
 };
 
@@ -87,7 +87,7 @@ GVAR(switchResult) = nil;
 // AE3 runs every command scheduled and prints the next prompt when it returns, so the command blocks here for the
 // answer instead of printing it from the event handler after the prompt
 private _timeout = diag_tickTime + SWITCH_TIMEOUT;
-waitUntil {!isNil QGVAR(switchResult) || {diag_tickTime > _timeout}};
+waitUntil {sleep 0.05; !isNil QGVAR(switchResult) || {diag_tickTime > _timeout}};
 
 private _result = missionNamespace getVariable [QGVAR(switchResult), "timeout"];
 [_laptop, format [localize format ["STR_ewc_jammer_control_result_%1", _result], _id]] call AE3_armaos_fnc_shell_stdout;
