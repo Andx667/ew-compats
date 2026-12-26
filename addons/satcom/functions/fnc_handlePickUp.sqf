@@ -22,7 +22,7 @@ params [["_dish", objNull, [objNull]], ["_unit", objNull, [objNull]]];
 
 private _item = _dish getVariable [QGVAR(item), ""];
 
-if (isNull _dish || {_item == ""}) exitWith {};
+if (isNull _dish || _item == "") exitWith {};
 
 _dish setVariable [QGVAR(item), nil, true];
 [_dish, false] call EFUNC(common,setSatcom);

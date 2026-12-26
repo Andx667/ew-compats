@@ -19,7 +19,7 @@
 
 params [["_dish", objNull, [objNull]], ["_item", "", [""]]];
 
-if (isNull _dish || {_item == ""}) exitWith {};
+if (isNull _dish || _item == "") exitWith {};
 
 // Public: it marks a deployed dish, only those can be picked up (fnc_canPickUp)
 _dish setVariable [QGVAR(item), _item, true];

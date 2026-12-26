@@ -16,7 +16,7 @@
  * Example:
  * [_vehicle] call ewc_common_fnc_clearCrowsActions
  *
- * Public: Yes (deprecated)
+ * Public: Yes
  */
 
 params [["_vehicle", objNull, [objNull]]];

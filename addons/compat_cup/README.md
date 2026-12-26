@@ -13,7 +13,7 @@ CUP models two systems on some of its vehicles and gives them no function: the *
 
   The sources of the Boomerang are in `compat_cup_boomerang`.
   Classes inherited from a parent are not listed as children, so every class up the inheritance chain is read. The result is cached per class, so no class list has to be kept.
-- An antenna is shown at phase 0 and hidden at phase 1 (`animationSourcePhase`), see `fnc_getShown` and `fnc_isShown`.
+- An antenna is shown at phase 0 and hidden at phase 1 (`animationSourcePhase`), see `fnc_getShown`.
 - Crew can switch a system with a scroll wheel action, an ACE self-interaction or both (CBA setting `ewc_common_actionMode`). The actions are the switch actions of `ewc_common`. The DUKE addon registers its switch with `ewc_common_fnc_registerSwitch` in its preInit (id `duke`) and gives it:
 
   | Argument | Value of the DUKE |
@@ -32,7 +32,6 @@ CUP models two systems on some of its vehicles and gives them no function: the *
 |---|---|---|
 | `fnc_getSources` | any | Animation sources of a vehicle that belong to a system |
 | `fnc_getShown` | any | The ones of them that are currently shown |
-| `fnc_isShown` | any | Is at least one antenna of a system shown |
 
 ## Settings
 

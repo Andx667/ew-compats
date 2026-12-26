@@ -9,4 +9,4 @@ private _dishes = ("true" configClasses (configFile >> "CfgWeapons")) select {
     [configName _x, getText (_x >> QGVAR(object))]
 };
 
-uiNamespace setVariable [QGVAR(dishes), compileFinal str _dishes];
+uiNamespace setVariable [QGVAR(dishes), _dishes];
